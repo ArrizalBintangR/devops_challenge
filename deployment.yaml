@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kirito
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kirito
+  template:
+    metadata:
+      labels:
+         app: kirito
+    spec:
+      containers:
+        - name: kirito
+          image: docker.io/arrizalr/kirito:latest
+          ports:
+            - containerPort: 8080
